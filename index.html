@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FE CYBER BREAKER v2.0 - 基本情報技術者試験 攻略RPG</title>
+    <style>
+        :root {
+            --bg-color: #060913;
+            --panel-bg: rgba(14, 22, 43, 0.85);
+            --neon-blue: #00f0ff;
+            --neon-pink: #ff007f;
+            --neon-green: #39ff14;
+            --neon-yellow: #ffdf00;
+            --neon-purple: #9d4edd;
+            --text-color: #e2e8f0;
+            --font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 50% 20%, rgba(0, 240, 255, 0.15), transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 127, 0.1), transparent 50%),
+                linear-gradient(rgba(18, 24, 45, 0.5) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(18, 24, 45, 0.5) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+            color: var(--text-color);
+            font-family: var(--font-family);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 10px;
+        }
+
+        /* サウンドトグル & ヘッダー */
+        header {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            border-bottom: 2px solid rgba(0, 240, 255, 0.3);
+            background: rgba(6, 9, 19, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .title-brand {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hud-top {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .hud-stat {
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-family: monospace;
+            color: var(--neon-blue);
+        }
+
+        .btn-audio {
+            background: transparent;
+            border: 1px solid var(--neon-pink);
+            color: var(--neon-pink);
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .btn-audio:hover {
+            background: rgba(255, 0, 127, 0.2);
+            box-shadow: 0 0 8px var(--neon-pink);
+        }
+
+        /* メインコンテナ */
+        main {
+            width: 100%;
+            max-width: 1000px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .screen {
+            display: none;
+            background: var(--panel-bg);
+            border: 2px solid rgba(0, 240, 255, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(0, 240, 255, 0.05);
+            min-height: 550px;
+            animation: fadeIn 0.4s ease-out;
+            position: relative;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 1. タイトル画面 */
+        #screen-title {
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(14, 22, 43, 0.95), rgba(6, 9, 19, 0.98)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="none" width="100" height="100"/><circle cx="50" cy="50" r="40" stroke="%2300f0ff" stroke-width="0.5" fill="none" stroke-opacity="0.2"/></svg>');
+        }
+
+        .logo-container {
+            margin-bottom: 25px;
+        }
+        .logo-sub {
+            font-size: 1.1rem;
+            color: var(--neon-blue);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .logo-main {
+            font-size: 3.2rem;
+            font-weight: 900;
+            background: linear-gradient(to right, #00f0ff, #00ffaa, #ff007f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 240, 255, 0.6);
+            letter-spacing: 1px;
+        }
+        .logo-ver {
+            font-size: 0.9rem;
+            color: var(--neon-yellow);
+            border: 1px solid var(--neon-yellow);
+            padding: 2px 8px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .badge-info {
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            padding: 10px 20px;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 15px auto 25px auto;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--neon-pink), #ff0055);
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.6);
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 0, 127, 0.9);
+        }
+
+        /* 2. セクターマップ（ステージ選択） */
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .sector-card {
+            background: rgba(14, 25, 48, 0.8);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        .sector-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: var(--neon-blue);
+        }
+        .sector-card.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        .sector-card.locked::before {
+            background: #555;
+        }
+        .sector-card:not(.locked):hover {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .sector-num {
+            font-size: 0.8rem;
+            color: var(--neon-yellow);
+            font-family: monospace;
+            margin-bottom: 5px;
+        }
+        .sector-title {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .sector-desc {
+            font-size: 0.8rem;
+            color: #a0aec0;
+            margin-bottom: 12px;
+            flex-grow: 1;
+        }
+        .sector-progress {
+            font-size: 0.85rem;
+            font-family: monospace;
+            display: flex;
+            justify-content: space-between;
+            color: var(--neon-blue);
+        }
+        .sector-type-badge {
+            align-self: flex-start;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .type-lecture { background: rgba(157, 78, 221, 0.25); color: #c8b6ff; border: 1px solid #9d4edd; }
+        .type-puzzle { background: rgba(57, 255, 20, 0.2); color: #39ff14; border: 1px solid #39ff14; }
+        .type-battle { background: rgba(0, 240, 255, 0.2); color: #00f0ff; border: 1px solid #00f0ff; }
+        .type-b { background: rgba(255, 0, 127, 0.25); color: #ff007f; border: 1px solid #ff007f; }
+
+        /* 進捗プログレスバー */
+        .progress-bar-container {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            height: 14px;
+            border-radius: 7px;
+            overflow: hidden;
+            margin: 10px 0;
+            position: relative;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+            transition: width 0.5s ease-out;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        /* 3. アニメーション講義画面 */
+        .lecture-viewer {
+            flex-grow: 1;
+            background: rgba(5, 10, 25, 0.9);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+        .slide-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 280px;
+        }
+        .slide-graphic {
+            width: 100%;
+            max-width: 600px;
+            height: 200px;
+            margin: 15px auto;
+            position: relative;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px dashed rgba(0, 240, 255, 0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .slide-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #e2e8f0;
+            text-align: center;
+            margin-bottom: 10px;
+            max-width: 700px;
+        }
+        .slide-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* 4. パズル画面 */
+        .puzzle-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex-grow: 1;
+        }
+        .puzzle-board {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(57, 255, 20, 0.3);
+            border-radius: 8px;
+            padding: 20px;
+            min-height: 240px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .bit-row {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .bit-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+        .bit-val {
+            font-size: 0.8rem;
+            color: var(--neon-yellow);
+            font-family: monospace;
+        }
+        .bit-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 8px;
+            border: 2px solid #333;
+            background: #111;
+            color: #666;
+            font-size: 1.5rem;
+            font-family: monospace;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .bit-btn.active {
+            border-color: var(--neon-green);
+            background: rgba(57, 255, 20, 0.2);
+            color: var(--neon-green);
+            box-shadow: 0 0 12px var(--neon-green);
+        }
+
+        .target-box {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--neon-blue);
+            margin-bottom: 10px;
+            text-align: center;
+            background: rgba(0, 240, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+        }
+
+        /* マッチングパズル */
+        .match-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            width: 100%;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        .match-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .match-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.95rem;
+            transition: all 0.15s;
+        }
+        .match-item:hover {
+            border-color: var(--neon-blue);
+            background: rgba(0, 240, 255, 0.1);
+        }
+        .match-item.selected {
+            border-color: var(--neon-yellow);
+            background: rgba(255, 223, 0, 0.15);
+            box-shadow: 0 0 8px var(--neon-yellow);
+        }
+        .match-item.matched {
+            border-color: var(--neon-green);
+            background: rgba(57, 255, 20, 0.15);
+            color: #a3ff99;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        /* 5. クイズ・バトル画面 */
+        .battle-hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 8px 12px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 6px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+        }
+        .enemy-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .enemy-hp-bar {
+            width: 150px;
+            height: 12px;
+            background: #222;
+            border: 1px solid #ff007f;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .enemy-hp-fill {
+            height: 100%;
+            background: var(--neon-pink);
+            width: 100%;
+            transition: width 0.3s;
+        }
+
+        .timer-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-bottom: 15px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .timer-fill {
+            height: 100%;
+            background: var(--neon-yellow);
+            width: 100%;
+            transition: width 0.1s linear;
+        }
+
+        .question-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(0, 240, 255, 0.25);
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            min-height: 90px;
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        /* アルゴリズムトレース画面用 */
+        .trace-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        .code-panel {
+            background: #02050b;
+            border: 1px solid var(--neon-blue);
+            border-radius: 6px;
+            padding: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            overflow-y: auto;
+            max-height: 200px;
+        }
+        .code-line {
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+        .code-line.active {
+            background: rgba(0, 240, 255, 0.25);
+            border-left: 3px solid var(--neon-blue);
+        }
+        .watch-panel {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+        .watch-title {
+            color: var(--neon-yellow);
+            border-bottom: 1px solid #333;
+            padding-bottom: 4px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .choices-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        @media(min-width: 600px) {
+            .choices-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .choice-btn {
+            background: rgba(14, 22, 43, 0.7);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            color: #fff;
+            padding: 12px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 0.95rem;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .choice-btn:hover:not(:disabled) {
+            border-color: var(--neon-blue);
+            background: rgba(0, 240, 255, 0.15);
+            transform: translateX(2px);
+        }
+        .choice-btn:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+        .choice-num {
+            background: rgba(0, 240, 255, 0.2);
+            color: var(--neon-blue);
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-weight: bold;
+            font-family: monospace;
+            flex-shrink: 0;
+        }
+
+        /* スキルボタン */
+        .skills-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+        .skill-btn {
+            flex: 1;
+            max-width: 130px;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            cursor: pointer;
+            border: 1px solid #333;
+            background: #111;
+            color: #888;
+            transition: all 0.15s;
+            text-align: center;
+        }
+        .skill-btn.ready {
+            border-color: var(--neon-yellow);
+            background: rgba(255, 223, 0, 0.1);
+            color: var(--neon-yellow);
+        }
+        .skill-btn.ready:hover {
+            background: rgba(255, 223, 0, 0.25);
+            box-shadow: 0 0 8px var(--neon-yellow);
+        }
+
+        /* 解説・フィードバック */
+        .feedback-box {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            animation: fadeIn 0.3s;
+        }
+        .feedback-box.correct {
+            background: rgba(57, 255, 20, 0.12);
+            border: 1px solid var(--neon-green);
+        }
+        .feedback-box.incorrect {
+            background: rgba(255, 0, 127, 0.12);
+            border: 1px solid var(--neon-pink);
+        }
+        .explanation {
+            font-size: 0.85rem;
+            color: #cbd5e0;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        /* 弱点復習機能 */
+        .weakness-box {
+            margin-top: 20px;
+            background: rgba(255, 0, 127, 0.05);
+            border: 1px solid rgba(255, 0, 127, 0.3);
+            border-radius: 8px;
+            padding: 12px;
+        }
+        .weakness-title {
+            color: var(--neon-pink);
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* ボタン全般 */
+        .btn-action {
+            background: rgba(0, 240, 255, 0.2);
+            border: 1px solid var(--neon-blue);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-action:hover:not(:disabled) {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+        .btn-action:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* アニメーション用グラフィック要素 */
+        .pulse-box {
+            animation: pulse 1.5s infinite alternate;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.98); opacity: 0.8; }
+            100% { transform: scale(1.02); opacity: 1; }
+        }
+
+        /* 結果画面 */
+        .result-card {
+            text-align: center;
+            background: rgba(0, 240, 255, 0.05);
+            border: 2px solid var(--neon-blue);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="title-brand">⚡ FE CYBER BREAKER <span style="font-size:0.8rem; color:var(--neon-pink);">v2.0</span></div>
+        <div class="hud-top">
+            <div class="hud-stat" id="stat-level">LEVEL: 1</div>
+            <div class="hud-stat" id="stat-score">SCORE: 0</div>
+            <button class="btn-audio" id="btn-sound" onclick="toggleSound()">🔊 SOUND ON</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- SCREEN 1: TITLE -->
+        <section id="screen-title" class="screen active">
+            <div class="logo-container">
+                <div class="logo-sub">基本情報技術者試験 攻略RPG</div>
+                <h1 class="logo-main">CYBER BREAKER v2.0</h1>
+                <div class="logo-ver">最新シラバス・科目A/B完全網羅</div>
+            </div>
+
+            <div class="badge-info">
+                <strong>【講義アニメーション × 体験型パズル × 実践科目A・Bバトル】</strong><br>
+                2進数操作、プロトコル、トレースパズル、セキュリティ対策を体感し、<br>
+                全セクター＆弱点を完全克服して合格予測100%を目指せ！
+            </div>
+
+            <button class="btn-primary" onclick="changeScreen('screen-map')">ゲームスタート / SYSTEM BOOT</button>
+        </section>
+
+        <!-- SCREEN 2: SECTOR MAP -->
+        <section id="screen-map" class="screen">
+            <h2 style="color:var(--neon-blue); margin-bottom:10px;">SECTOR MAP / 攻略セクター選択</h2>
+            <div class="progress-bar-container">
+                <div class="progress-fill" id="total-progress-fill"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:15px;">
+                <span>総合合格予測到達度: <span id="total-progress-text" style="color:var(--neon-green); font-weight:bold;">0%</span></span>
+                <span>全クリアで合格基準突破！</span>
+            </div>
+
+            <div class="map-grid" id="map-grid">
+                <!-- セクターカードはJavaScriptで動的生成 -->
+            </div>
+
+            <div class="weakness-box" id="global-weakness-box" style="display:none; margin-top:15px;">
+                <div class="weakness-title">
+                    <span>⚠️ 弱点ログ (復習モード)</span>
+                    <button class="btn-action" style="padding:4px 8px; font-size:0.75rem;" onclick="startWeaknessReview()">弱点特訓を開始</button>
+                </div>
+                <div style="font-size:0.8rem; color:#e2e8f0;" id="weakness-summary">
+                    現在 0 問の誤答履歴があります。
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 3: LECTURE SCREEN (解説アニメーション) -->
+        <section id="screen-lecture" class="screen">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h2 style="color:var(--neon-purple);" id="lecture-sector-title">SECTOR 1: 基礎講義</h2>
+                <span class="hud-stat" id="lecture-step-indicator">STEP 1 / 3</span>
+            </div>
+
+            <div class="lecture-viewer">
+                <div class="slide-content">
+                    <h3 id="slide-title" style="color:var(--neon-yellow); margin-bottom:10px;">スライドタイトル</h3>
+                    <div class="slide-graphic" id="slide-canvas-container">
+                        <canvas id="lecture-canvas" width="580" height="190"></canvas>
+                    </div>
+                    <p class="slide-text" id="slide-desc">解説テキストがここに表示されます。</p>
+                </div>
+
+                <div class="slide-nav">
+                    <button class="btn-action" id="btn-lecture-prev" onclick="prevSlide()">◀ 戻る</button>
+                    <button class="btn-action" style="background:rgba(57, 255, 20, 0.2); border-color:var(--neon-green);" id="btn-lecture-next" onclick="nextSlide()">次へ ▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 4: PUZZLE SCREEN (体験型パズル) -->
+        <section id="screen-puzzle" class="screen">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h2 style="color:var(--neon-green);" id="puzzle-title">体験パズルステージ</h2>
+                <span class="hud-stat" id="puzzle-progress">1 / 3</span>
+            </div>
+
+            <div class="puzzle-container">
+                <div class="target-box" id="puzzle-target">
+                    TARGET: ---
+                </div>
+
+                <div class="puzzle-board" id="puzzle-board-area">
+                    <!-- パズルに応じたUIが動的生成される -->
+                </div>
+
+                <div id="puzzle-feedback" class="feedback-box">
+                    <div style="font-weight:bold; font-size:1.1rem;" id="puzzle-feedback-title">判定</div>
+                    <div class="explanation" id="puzzle-explanation">解説</div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; margin-top:10px;">
+                    <button class="btn-action" onclick="changeScreen('screen-map')">中断してマップへ</button>
+                    <button class="btn-action" id="btn-puzzle-submit" onclick="submitPuzzle()">判定する / CHECK</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 5: BATTLE / QUIZ (科目A・科目B 4択＆トレース) -->
+        <section id="screen-battle" class="screen">
+            <div class="battle-hud">
+                <div id="battle-sector-name" style="font-weight:bold; color:var(--neon-blue);">SECTOR 1</div>
+                <div class="enemy-box">
+                    <span id="enemy-name" style="color:var(--neon-pink); font-family:monospace;">BOSS_KERNEL</span>
+                    <div class="enemy-hp-bar">
+                        <div class="enemy-hp-fill" id="enemy-hp"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timer-bar">
+                <div class="timer-fill" id="timer-bar-fill"></div>
+            </div>
+
+            <!-- コードトレース用表示（科目Bなど必要な場合のみJSで表示） -->
+            <div class="trace-container" id="trace-box" style="display:none;">
+                <div class="code-panel" id="code-lines-container">
+                    <!-- コード行 -->
+                </div>
+                <div class="watch-panel">
+                    <div class="watch-title">WATCH / 変数状態</div>
+                    <div id="watch-vars" style="font-size:0.8rem; line-height:1.5;">
+                        <!-- 変数 -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-box" id="quest-text">
+                問題文がここに表示されます。
+            </div>
+
+            <div class="choices-grid" id="choices-container">
+                <!-- 1〜4ボタン -->
+            </div>
+
+            <div class="skills-row">
+                <button class="skill-btn ready" id="skill-50" onclick="useSkill('50')">デバッグ 50/50 [1]</button>
+                <button class="skill-btn ready" id="skill-time" onclick="useSkill('time')">オーバークロック [1]</button>
+                <button class="skill-btn ready" id="skill-skip" onclick="useSkill('skip')">パッチ修復 [1]</button>
+            </div>
+
+            <div id="battle-feedback" class="feedback-box">
+                <div style="font-weight:bold; font-size:1.1rem;" id="feedback-title">判定</div>
+                <div class="explanation" id="feedback-explanation">解説</div>
+                <div style="margin-top:10px; text-align:right;">
+                    <button class="btn-action" id="btn-next-quest" onclick="nextQuestion()">次の問題へ [Enter]</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 6: RESULT -->
+        <section id="screen-result" class="screen">
+            <h2 style="color:var(--neon-yellow); text-align:center; margin-bottom:15px;">SECTOR CLEAR / 攻略完了</h2>
+
+            <div class="result-card">
+                <div style="font-size:1.5rem; font-weight:bold; color:var(--neon-green);" id="result-sector-title">SECTOR 1 CLEAR</div>
+                <div style="font-size:3rem; font-weight:900; color:var(--neon-yellow); margin:15px 0;" id="result-score-add">+500 PTS</div>
+                <p id="result-summary" style="font-size:1rem; line-height:1.6;">正解率 100% / スピードボーナス獲得！</p>
+            </div>
+
+            <div style="text-align:center;">
+                <button class="btn-primary" onclick="changeScreen('screen-map')">マップに戻る</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // --- サウンドシステム (Web Audio API) ---
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, now);
+                    osc.frequency.exponentialRampToValueAtTime(300, now + 0.1);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.1);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                } else if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                    osc.frequency.setValueAtTime(1046.50, now + 0.3); // C6
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.5);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(150, now);
+                    osc.frequency.linearRampToValueAtTime(80, now + 0.3);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'skill') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(300, now);
+                    osc.frequency.exponentialRampToValueAtTime(1200, now + 0.4);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else if (type === 'clear') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.12);
+                    osc.frequency.setValueAtTime(783.99, now + 0.24);
+                    osc.frequency.setValueAtTime(1046.50, now + 0.36);
+                    osc.frequency.setValueAtTime(1318.51, now + 0.48);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.7);
+                    osc.start(now);
+                    osc.stop(now + 0.7);
+                }
+            } catch (e) {
+                console.log('Audio error:', e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('btn-sound');
+            btn.textContent = soundEnabled ? '🔊 SOUND ON' : '🔇 SOUND OFF';
+            btn.style.borderColor = soundEnabled ? 'var(--neon-pink)' : '#555';
+            btn.style.color = soundEnabled ? 'var(--neon-pink)' : '#888';
+        }
+
+        // --- ゲームデータ定義 ---
+        const SECTORS = [
+            {
+                id: 'sec1',
+                num: 'SECTOR 01',
+                title: '基礎・2進数 & 論理演算',
+                desc: 'コンピュータの基礎、補数表現、論理回路。',
+                type: 'lecture',
+                slides: [
+                    {
+                        title: '2進数とビットの重み',
+                        desc: 'コンピュータは0と1のみで動作します。右端から1, 2, 4, 8, 16, 32, 64, 128の重みを持ち、合計値が10進数になります。',
+                        draw: (ctx, step) => {
+                            ctx.fillStyle = '#00f0ff';
+                            ctx.font = 'bold 13px monospace';
+                            const bits = [128, 64, 32, 16, 8, 4, 2, 1];
+                            const vals = [0, 1, 0, 1, 1, 0, 0, 1]; // 89
+                            bits.forEach((b, i) => {
+                                const x = 50 + i * 62;
+                                ctx.fillStyle = vals[i] ? '#39ff14' : '#333';
+                                ctx.fillRect(x, 40, 50, 50);
+                                ctx.strokeStyle = '#00f0ff';
+                                ctx.strokeRect(x, 40, 50, 50);
+                                ctx.fillStyle = '#fff';
+                                ctx.fillText(vals[i] ? '1' : '0', x + 20, 70);
+                                ctx.fillStyle = '#ffdf00';
+                                ctx.fillText(`${b}`, x + 15, 110);
+                            });
+                            ctx.fillStyle = '#fff';
+                            ctx.font = '14px Arial';
+                            ctx.fillText('01011001 (2進数) = 64 + 16 + 8 + 1 = 89 (10進数)', 120, 150);
+                        }
+                    },
+                    {
+                        title: '論理演算 (AND / OR / XOR)',
+                        desc: 'ANDは両方1のとき1、ORはどちらか1で1、XORは異なる場合に1。試験頻出の基本回路です。',
+                        draw: (ctx) => {
+                            ctx.strokeStyle = '#00f0ff';
+                            ctx.lineWidth = 1.5;
+                            // AND
+                            ctx.fillStyle = '#111';
+                            ctx.fillRect(40, 40, 140, 90);
+                            ctx.strokeRect(40, 40, 140, 90);
+                            ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Arial';
+                            ctx.fillText('AND回路 (積)', 75, 60);
+                            ctx.fillText('1 AND 1 -> 1', 70, 90);
+                            ctx.fillText('1 AND 0 -> 0', 70, 110);
+
+                            // OR
+                            ctx.fillRect(220, 40, 140, 90);
+                            ctx.strokeRect(220, 40, 140, 90);
+                            ctx.fillText('OR回路 (和)', 255, 60);
+                            ctx.fillText('1 OR 0 -> 1', 250, 90);
+                            ctx.fillText('0 OR 0 -> 0', 250, 110);
+
+                            // XOR
+                            ctx.fillRect(400, 40, 140, 90);
+                            ctx.strokeRect(400, 40, 140, 90);
+                            ctx.fillText('XOR回路 (排他和)', 425, 60);
+                            ctx.fillText('1 XOR 0 -> 1', 430, 90);
+                            ctx.fillText('1 XOR 1 -> 0', 430, 110);
+                        }
+                    }
+                ],
+                nextScreen: 'puzzle',
+                puzzleType: 'bits'
+            },
+            {
+                id: 'sec2',
+                num: 'SECTOR 02',
+                title: 'ネットワーク & プロトコル',
+                desc: 'OSI参照モデル、TCP/IP、ポート番号を直感理解。',
+                type: 'lecture',
+                slides: [
+                    {
+                        title: 'OSI参照モデルと階層',
+                        desc: 'データを送受信する手順を7つの階層（アプ・プ・セ・ト・ネ・デ・物）に分割。各層が役割を持ちます。',
+                        draw: (ctx) => {
+                            const layers = ['7. アプリケーション層', '4. トランスポート層 (TCP/UDP)', '3. ネットワーク層 (IP)', '2. データリンク層 (MAC)'];
+                            layers.forEach((l, i) => {
+                                ctx.fillStyle = 'rgba(0, 240, 255, 0.15)';
+                                ctx.fillRect(100, 25 + i * 36, 380, 28);
+                                ctx.strokeStyle = '#00f0ff';
+                                ctx.strokeRect(100, 25 + i * 36, 380, 28);
+                                ctx.fillStyle = '#fff';
+                                ctx.font = 'bold 12px sans-serif';
+                                ctx.fillText(l, 120, 44 + i * 36);
+                            });
+                        }
+                    },
+                    {
+                        title: '重要プロトコルとポート番号',
+                        desc: 'HTTP(80), HTTPS(443), SSH(22), DNS(53), SMTP(25)。試験で最も得点に直結する組み合わせです。',
+                        draw: (ctx) => {
+                            ctx.fillStyle = '#00f0ff';
+                            ctx.font = 'bold 13px monospace';
+                            const data = [
+                                { p: 'HTTP', port: '80', d: 'Web(暗号なし)' },
+                                { p: 'HTTPS', port: '443', d: 'Web(暗号化)' },
+                                { p: 'SSH', port: '22', d: '安全な遠隔操作' },
+                                { p: 'DNS', port: '53', d: '名前解決' },
+                                { p: 'SMTP', port: '25', d: 'メール送信' },
+                            ];
+                            data.forEach((item, i) => {
+                                ctx.fillStyle = 'rgba(255, 0, 127, 0.1)';
+                                ctx.fillRect(40 + i * 105, 45, 95, 80);
+                                ctx.strokeStyle = 'var(--neon-pink)';
+                                ctx.strokeRect(40 + i * 105, 45, 95, 80);
+                                ctx.fillStyle = '#fff';
+                                ctx.fillText(item.p, 50 + i * 105, 65);
+                                ctx.fillStyle = '#ffdf00';
+                                ctx.fillText(`Port: ${item.port}`, 48 + i * 105, 90);
+                                ctx.fillStyle = '#aaa';
+                                ctx.font = '9px sans-serif';
+                                ctx.fillText(item.d, 45 + i * 105, 112);
+                                ctx.font = 'bold 13px monospace';
+                            });
+                        }
+                    }
+                ],
+                nextScreen: 'puzzle',
+                puzzleType: 'match'
+            },
+            {
+                id: 'sec3',
+                num: 'SECTOR 03',
+                title: '科目A 実践模擬バトル',
+                desc: '基本情報科目Aの必須・超頻出問題15問。',
+                type: 'battle',
+                enemy: 'A-LEVEL_MAINFRAME',
+                questions: [
+                    {
+                        q: '2進数 0.101 を10進数で表したものはどれか。',
+                        c: ['0.5', '0.625', '0.75', '0.875'],
+                        a: 1, // 0.625
+                        exp: '2進数小数は小数第1位が 0.5 (2^-1), 第2位が 0.25 (2^-2), 第3位が 0.125 (2^-3)。 0.5*1 + 0.25*0 + 0.125*1 = 0.625 となります。'
+                    },
+                    {
+                        q: 'スタックにデータ A, B, C, D の順でプッシュし、2回ポップしたあと、E をプッシュしてさらにポップした。取り出されたデータは順にどれか。',
+                        c: ['D, C, E', 'D, C, B', 'A, B, E', 'C, D, E'],
+                        a: 0,
+                        exp: 'スタックはLIFO（後入れ先出し）。A,B,C,Dを入れる。2回ポップで D, C が取り出される。次に E を入れ、ポップすると E が出ます。'
+                    },
+                    {
+                        q: 'リレーショナルデータベースにおける「主キー」の満たすべき要件として、最も適切なものはどれか。',
+                        c: ['重複する値を許可し、必ずNULLでなければならない', '行を一意に識別でき、NULLであってはならない', '他テーブルの行と一致しなければならない', '数値型でなければならない'],
+                        a: 1,
+                        exp: '主キー（プライマリキー）は、テーブル内の各行を一意に特定するための列。一意性制約と非NULL制約（NOT NULL）を満たす必要があります。'
+                    },
+                    {
+                        q: 'DNS (Domain Name System) の主な役割はどれか。',
+                        c: ['IPアドレスとドメイン名を相互に変換する', '電子メールを暗号化して送信する', 'プライベートIPとグローバルIPを変換する', 'ネットワーク間でパケットの経路制御を行う'],
+                        a: 0,
+                        exp: 'DNSはドメイン名（www.example.comなど）とIPアドレス（192.0.2.1など）を紐付ける名前解決サービスです。'
+                    },
+                    {
+                        q: '共通鍵暗号方式と公開鍵暗号方式を比較した記述として、適切なものはどれか。',
+                        c: ['共通鍵暗号は鍵の配送が容易で、公開鍵暗号より処理が遅い', '共通鍵暗号は暗号化・復号に異なる鍵を用い、処理が速い', '共通鍵暗号は処理が高速だが、鍵の安全な配送が必要', '公開鍵暗号は通信相手ごとに異なる秘密鍵を配る必要がある'],
+                        a: 2,
+                        exp: '共通鍵暗号は高速ですが、通信相手ごとに共通鍵を安全に配送・管理する手間（鍵配送問題）があります。公開鍵暗号は低速ですが鍵管理が容易です。'
+                    },
+                    {
+                        q: 'SQLにおいて、テーブルから重複する行を除外して結果を取得するキーワードはどれか。',
+                        c: ['DISTINCT', 'GROUP BY', 'UNIQUE', 'WHERE'],
+                        a: 0,
+                        exp: 'SELECT DISTINCT と指定することで、重複行を排除した一意なデータのみを取得できます。'
+                    },
+                    {
+                        q: '基本情報技術者試験で頻出の「稼働率」。信頼性設計において、MTBFが90時間、MTTRが10時間のシステムの稼働率はいくらか。',
+                        c: ['0.10', '0.80', '0.90', '0.95'],
+                        a: 2, // 90 / (90 + 10) = 0.90
+                        exp: '稼働率 = MTBF / (MTBF + MTTR) = 90 / (90 + 10) = 90 / 100 = 0.90 (90%) です。'
+                    },
+                    {
+                        q: 'サイバー攻撃における「SQLインジェクション」の対策として、最も有効なものはどれか。',
+                        c: ['プレースホルダ（バインド機構）を利用する', '通信をSSL/TLSで暗号化する', 'パスワードに記号を混ぜて複雑にする', 'OSのファイアウォールを有効にする'],
+                        a: 0,
+                        exp: 'SQLインジェクション対策には、SQL文の組み立てにプレースホルダ（バインド機構）を用いて、入力値をパラメータとして安全に処理することが根本対策です。'
+                    },
+                    {
+                        q: '著作権法によって保護される対象として、適切なものはどれか。',
+                        c: ['プログラミング言語の構文ルールそのもの', 'ソースコードとして記述されたプログラムの表現', 'アルゴリズム（問題解決の解法手順）', 'データ通信規格（プロトコル）'],
+                        a: 1,
+                        exp: '著作権法は「プログラムの表現（ソースコード等）」を保護します。アルゴリズムやプログラミング言語自体、規約は保護対象外です。'
+                    },
+                    {
+                        q: 'アジャイル開発の手法である「スクラム」において、短期間（1〜4週間）で繰り返す開発単位を何と呼ぶか。',
+                        c: ['マイルストーン', 'スプリント', 'イテレーション', 'インクリメント'],
+                        a: 1,
+                        exp: 'スクラム開発では、一定の短い反復期間を「スプリント（Sprint）」と呼び、この周期で成果物を作成・検証します。'
+                    }
+                ]
+            },
+            {
+                id: 'sec4',
+                num: 'SECTOR 04',
+                title: '科目B アルゴリズム・擬似言語',
+                desc: '擬似言語トレース、ループ、配列操作、セキュリティ。',
+                type: 'battle',
+                enemy: 'B-LEVEL_ALGO_DRAGON',
+                isAlgo: true,
+                questions: [
+                    {
+                        q: '【擬似言語トレース】以下のアルゴリズムを実行したとき、出力される ans の値は何か。',
+                        code: [
+                            '整数型: i, ans ← 0',
+                            '整数型の配列: A ← {3, 5, 2, 7}',
+                            'for (i を 1 から 4 まで 1 ずつ増やす)',
+                            '  if (A[i] > 3)',
+                            '    ans ← ans + A[i]',
+                            '  endif',
+                            'endfor',
+                            'ans を出力する'
+                        ],
+                        vars: { 'A': '[3, 5, 2, 7]', 'i': '?', 'ans': '?' },
+                        c: ['5', '12', '14', '17'],
+                        a: 1, // 5 + 7 = 12
+                        exp: '配列Aの要素のうち、3より大きいのは 5 と 7 です。5 + 7 = 12 が ans に加算され出力されます。'
+                    },
+                    {
+                        q: '【擬似言語】次の手続きにおいて、引数 n に 4 を渡して呼び出したとき、返される値は何か。',
+                        code: [
+                            '○整数型: func(整数型: n)',
+                            '  if (n = 1)',
+                            '    return 1',
+                            '  endif',
+                            '  return n + func(n - 1)'
+                        ],
+                        vars: { 'n': '4', 'func(4)': '4 + func(3)...' },
+                        c: ['4', '7', '10', '15'],
+                        a: 2, // 4 + 3 + 2 + 1 = 10
+                        exp: '再帰関数です。func(4) = 4 + func(3) = 4 + 3 + func(2) = 4 + 3 + 2 + func(1) = 4 + 3 + 2 + 1 = 10。'
+                    },
+                    {
+                        q: '【情報セキュリティ】組織内部の従業員等が機密情報を持ち出す内部不正の対策として、最も適切なものはどれか。',
+                        c: ['外部からのDoS攻撃を防ぐWAFを設置する', 'アクセス権を「最小権限の原則」に基づき制御しログを監視する', '全社員のPCパスワードを同一の文字列にする', 'ルータのポート22を常に一般開放する'],
+                        a: 1,
+                        exp: '内部不正対策には、従業員に必要最小限のアクセス権限のみを与え（最小権限の原則）、アクセスログを記録・監査することが極めて重要です。'
+                    },
+                    {
+                        q: '【擬似言語】配列要素の最大値を求めるアルゴリズム。空欄[ ? ]に入る適切な条件式はどれか。',
+                        code: [
+                            '整数型: maxVal ← A[1]',
+                            'for (i を 2 から N まで 1 ずつ増やす)',
+                            '  if ( [ ? ] )',
+                            '    maxVal ← A[i]',
+                            '  endif',
+                            'endfor'
+                        ],
+                        vars: { 'maxVal': 'A[1]', 'i': '2..N' },
+                        c: ['A[i] < maxVal', 'A[i] > maxVal', 'A[i] = maxVal', 'i > N'],
+                        a: 1,
+                        exp: '現在保持している暫定最大値 maxVal よりも、走査中の A[i] の方が大きい場合（A[i] > maxVal）に、maxVal を更新します。'
+                    },
+                    {
+                        q: '【科目B・セキュリティ】公開鍵暗号基盤（PKI）において、送信者が「送信元が本人であること」を証明し「改ざん検知」を行うために付与するものはどれか。',
+                        c: ['共通鍵', 'デジタル署名（送信者の秘密鍵で暗号化）', '暗号化パスワード', '受信者の公開鍵'],
+                        a: 1,
+                        exp: 'デジタル署名は、送信者が自身の秘密鍵で作成し、受信者が送信者の公開鍵で検証することで、なりすまし防止と改ざん検知を実現します。'
+                    }
+                ]
+            }
+        ];
+
+        // --- ゲーム状態管理 ---
+        let gameState = {
+            level: 1,
+            score: 0,
+            skills: {
+                '50': 1,
+                'time': 1,
+                'skip': 1
+            },
+            sectorProgress: {
+                'sec1': { done: false, score: 0 },
+                'sec2': { done: false, score: 0 },
+                'sec3': { done: false, score: 0 },
+                'sec4': { done: false, score: 0 }
+            },
+            weaknessLog: [], // 誤答した問題
+            currentSector: null,
+            currentSlideIndex: 0,
+            currentQuestIndex: 0,
+            currentQuestList: [],
+            timer: 0,
+            timerMax: 40,
+            timerInterval: null,
+            isAnswering: false,
+            enemyHp: 100,
+            isWeaknessMode: false
+        };
+
+        // ローカルストレージ復元
+        function loadSave() {
+            const saved = localStorage.getItem('FE_CYBER_BREAKER_V2_SAVE');
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    gameState.level = data.level || 1;
+                    gameState.score = data.score || 0;
+                    gameState.sectorProgress = data.sectorProgress || gameState.sectorProgress;
+                    gameState.weaknessLog = data.weaknessLog || [];
+                    gameState.skills = data.skills || { '50': 1, 'time': 1, 'skip': 1 };
+                } catch(e) { console.log(e); }
+            }
+            updateHUD();
+        }
+
+        function saveGame() {
+            localStorage.setItem('FE_CYBER_BREAKER_V2_SAVE', JSON.stringify({
+                level: gameState.level,
+                score: gameState.score,
+                sectorProgress: gameState.sectorProgress,
+                weaknessLog: gameState.weaknessLog,
+                skills: gameState.skills
+            }));
+        }
+
+        function updateHUD() {
+            document.getElementById('stat-level').textContent = `LEVEL: ${gameState.level}`;
+            document.getElementById('stat-score').textContent = `SCORE: ${gameState.score}`;
+
+            // 総合合格予測進捗
+            let doneCount = 0;
+            const totalSectors = SECTORS.length;
+            for (let s in gameState.sectorProgress) {
+                if (gameState.sectorProgress[s].done) doneCount++;
+            }
+            
+            // 弱点ログを解消するほど100%に近づく設計
+            const progressRatio = Math.min(100, Math.round((doneCount / totalSectors) * 90 + (gameState.weaknessLog.length === 0 && doneCount === totalSectors ? 10 : 0)));
+            document.getElementById('total-progress-fill').style.width = `${progressRatio}%`;
+            document.getElementById('total-progress-text').textContent = `${progressRatio}%`;
+
+            // 弱点ログ表示
+            const weakBox = document.getElementById('global-weakness-box');
+            const summaryText = document.getElementById('weakness-summary');
+            if (gameState.weaknessLog.length > 0) {
+                weakBox.style.display = 'block';
+                summaryText.textContent = `現在 ${gameState.weaknessLog.length} 問の誤答履歴（弱点）があります。特訓で解消して100%を目指そう！`;
+            } else {
+                weakBox.style.display = doneCount > 0 ? 'block' : 'none';
+                summaryText.textContent = `現在、弱点ログは 0 件です！完璧な状態です。`;
+            }
+        }
+
+        function changeScreen(screenId) {
+            playSound('click');
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+
+            if (screenId === 'screen-map') {
+                renderMap();
+                updateHUD();
+            }
+        }
+
+        // --- マップ描画 ---
+        function renderMap() {
+            const grid = document.getElementById('map-grid');
+            grid.innerHTML = '';
+
+            SECTORS.forEach((sec, idx) => {
+                const prog = gameState.sectorProgress[sec.id];
+                const card = document.createElement('div');
+                card.className = 'sector-card';
+                
+                // ロック判定（前のが終わっていない場合）
+                let isLocked = false;
+                if (idx > 0) {
+                    const prevSec = SECTORS[idx - 1];
+                    if (!gameState.sectorProgress[prevSec.id].done) {
+                        isLocked = true;
+                    }
+                }
+
+                if (isLocked) card.classList.add('locked');
+
+                let typeBadge = '';
+                if (sec.type === 'lecture') {
+                    typeBadge = `<span class="sector-type-badge type-lecture">講義＆パズル</span>`;
+                } else if (sec.isAlgo) {
+                    typeBadge = `<span class="sector-type-badge type-b">科目B アルゴリズム</span>`;
+                } else {
+                    typeBadge = `<span class="sector-type-badge type-battle">科目A 実践模擬</span>`;
+                }
+
+                card.innerHTML = `
+                    <div class="sector-num">${sec.num}</div>
+                    <div class="sector-title">${sec.title}</div>
+                    ${typeBadge}
+                    <div class="sector-desc">${sec.desc}</div>
+                    <div class="sector-progress">
+                        <span>STATUS: ${prog.done ? '🟢 CLEAR' : (isLocked ? '🔒 LOCKED' : '⚡ READY')}</span>
+                        <span>${prog.score > 0 ? prog.score + ' PTS' : ''}</span>
+                    </div>
+                `;
+
+                if (!isLocked) {
+                    card.onclick = () => startSector(sec);
+                }
+                grid.appendChild(card);
+            });
+        }
+
+        function startSector(sec) {
+            gameState.currentSector = sec;
+            if (sec.type === 'lecture') {
+                gameState.currentSlideIndex = 0;
+                showSlide();
+                changeScreen('screen-lecture');
+            } else if (sec.type === 'battle') {
+                gameState.isWeaknessMode = false;
+                startBattle(sec.questions, sec.enemy || 'SYS_ENEMY');
+            }
+        }
+
+        // --- スライド講義システム ---
+        function showSlide() {
+            const sec = gameState.currentSector;
+            const slide = sec.slides[gameState.currentSlideIndex];
+
+            document.getElementById('lecture-sector-title').textContent = `${sec.num}: ${sec.title}`;
+            document.getElementById('lecture-step-indicator').textContent = `STEP ${gameState.currentSlideIndex + 1} / ${sec.slides.length}`;
+            document.getElementById('slide-title').textContent = slide.title;
+            document.getElementById('slide-desc').textContent = slide.desc;
+
+            // キャンバス描画
+            const canvas = document.getElementById('lecture-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            slide.draw(ctx);
+
+            document.getElementById('btn-lecture-prev').disabled = gameState.currentSlideIndex === 0;
+            document.getElementById('btn-lecture-next').textContent = 
+                (gameState.currentSlideIndex === sec.slides.length - 1) ? 'パズルに挑戦 ▶' : '次へ ▶';
+        }
+
+        function nextSlide() {
+            const sec = gameState.currentSector;
+            if (gameState.currentSlideIndex < sec.slides.length - 1) {
+                gameState.currentSlideIndex++;
+                showSlide();
+                playSound('click');
+            } else {
+                // パズル画面へ
+                startPuzzle(sec.puzzleType);
+            }
+        }
+
+        function prevSlide() {
+            if (gameState.currentSlideIndex > 0) {
+                gameState.currentSlideIndex--;
+                showSlide();
+                playSound('click');
+            }
+        }
+
+        // --- 体験パズルシステム ---
+        let currentPuzzleData = null;
+        let puzzleSelectedNodes = [];
+
+        function startPuzzle(type) {
+            changeScreen('screen-puzzle');
+            document.getElementById('puzzle-feedback').style.display = 'none';
+            document.getElementById('btn-puzzle-submit').disabled = false;
+
+            const board = document.getElementById('puzzle-board-area');
+            board.innerHTML = '';
+
+            if (type === 'bits') {
+                document.getElementById('puzzle-title').textContent = '2進数ビットスイッチパズル';
+                // 目標値
+                const targetVal = 42 + Math.floor(Math.random() * 150); // ランダム目標値
+                currentPuzzleData = { type: 'bits', target: targetVal, current: 0 };
+                document.getElementById('puzzle-target').innerHTML = `TARGET: 10進数 <span style="color:var(--neon-pink); font-size:1.6rem;">${targetVal}</span> を作れ！`;
+
+                const weights = [128, 64, 32, 16, 8, 4, 2, 1];
+                const bitRow = document.createElement('div');
+                bitRow.className = 'bit-row';
+
+                weights.forEach((w) => {
+                    const node = document.createElement('div');
+                    node.className = 'bit-node';
+
+                    const valLabel = document.createElement('div');
+                    valLabel.className = 'bit-val';
+                    valLabel.textContent = `[${w}]`;
+
+                    const btn = document.createElement('button');
+                    btn.className = 'bit-btn';
+                    btn.textContent = '0';
+                    btn.dataset.weight = w;
+                    btn.onclick = () => {
+                        playSound('click');
+                        btn.classList.toggle('active');
+                        btn.textContent = btn.classList.contains('active') ? '1' : '0';
+                        updateBitsTotal();
+                    };
+
+                    node.appendChild(valLabel);
+                    node.appendChild(btn);
+                    bitRow.appendChild(node);
+                });
+
+                board.appendChild(bitRow);
+
+                const totalDisplay = document.createElement('div');
+                totalDisplay.id = 'bit-total-display';
+                totalDisplay.style.fontSize = '1.2rem';
+                totalDisplay.style.color = 'var(--neon-green)';
+                totalDisplay.style.marginTop = '15px';
+                totalDisplay.textContent = '現在の合計: 0 (00000000)';
+                board.appendChild(totalDisplay);
+
+                updateBitsTotal();
+
+            } else if (type === 'match') {
+                document.getElementById('puzzle-title').textContent = 'プロトコル & ポートマッチング';
+                document.getElementById('puzzle-target').textContent = 'プロトコルと正しいポート番号をペアにせよ！';
+
+                const protocols = [
+                    { name: 'HTTP', match: '80' },
+                    { name: 'HTTPS', match: '443' },
+                    { name: 'SSH', match: '22' },
+                    { name: 'DNS', match: '53' },
+                    { name: 'SMTP', match: '25' }
+                ];
+
+                currentPuzzleData = { type: 'match', pairs: protocols, connections: {} };
+                puzzleSelectedNodes = [];
+
+                const container = document.createElement('div');
+                container.className = 'match-columns';
+
+                const leftCol = document.createElement('div');
+                leftCol.className = 'match-col';
+                // シャッフル
+                const pList = [...protocols].sort(() => Math.random() - 0.5);
+                pList.forEach(p => {
+                    const item = document.createElement('div');
+                    item.className = 'match-item';
+                    item.textContent = p.name;
+                    item.dataset.type = 'p';
+                    item.dataset.val = p.name;
+                    item.onclick = () => handleMatchSelect(item);
+                    leftCol.appendChild(item);
+                });
+
+                const rightCol = document.createElement('div');
+                rightCol.className = 'match-col';
+                const portList = protocols.map(p => p.match).sort(() => Math.random() - 0.5);
+                portList.forEach(port => {
+                    const item = document.createElement('div');
+                    item.className = 'match-item';
+                    item.textContent = `Port ${port}`;
+                    item.dataset.type = 'port';
+                    item.dataset.val = port;
+                    item.onclick = () => handleMatchSelect(item);
+                    rightCol.appendChild(item);
+                });
+
+                container.appendChild(leftCol);
+                container.appendChild(rightCol);
+                board.appendChild(container);
+            }
+        }
+
+        function updateBitsTotal() {
+            let total = 0;
+            const bits = [];
+            document.querySelectorAll('.bit-btn').forEach(btn => {
+                if (btn.classList.contains('active')) {
+                    total += parseInt(btn.dataset.weight);
+                    bits.push('1');
+                } else {
+                    bits.push('0');
+                }
+            });
+            currentPuzzleData.current = total;
+            document.getElementById('bit-total-display').innerHTML = `現在の合計: <span style="font-weight:bold;">${total}</span> (2進数: ${bits.join('')})`;
+        }
+
+        function handleMatchSelect(item) {
+            playSound('click');
+            if (item.classList.contains('matched')) return;
+
+            // 同列の選択解除
+            const parent = item.parentElement;
+            parent.querySelectorAll('.match-item').forEach(i => i.classList.remove('selected'));
+
+            item.classList.add('selected');
+
+            const type = item.dataset.type;
+            const val = item.dataset.val;
+
+            // 選択ペアチェック
+            const otherCol = Array.from(document.querySelectorAll('.match-item.selected')).find(i => i.dataset.type !== type);
+            if (otherCol) {
+                const pNode = type === 'p' ? item : otherCol;
+                const portNode = type === 'port' ? item : otherCol;
+
+                // 正誤チェック
+                const targetPair = currentPuzzleData.pairs.find(p => p.name === pNode.dataset.val);
+                if (targetPair && targetPair.match === portNode.dataset.val) {
+                    pNode.className = 'match-item matched';
+                    portNode.className = 'match-item matched';
+                    currentPuzzleData.connections[pNode.dataset.val] = true;
+                    playSound('correct');
+                } else {
+                    pNode.classList.remove('selected');
+                    portNode.classList.remove('selected');
+                    playSound('wrong');
+                }
+            }
+        }
+
+        function submitPuzzle() {
+            const fb = document.getElementById('puzzle-feedback');
+            const exp = document.getElementById('puzzle-explanation');
+            const fbTitle = document.getElementById('puzzle-feedback-title');
+
+            fb.style.display = 'block';
+
+            if (currentPuzzleData.type === 'bits') {
+                if (currentPuzzleData.current === currentPuzzleData.target) {
+                    playSound('correct');
+                    fb.className = 'feedback-box correct';
+                    fbTitle.textContent = '🎉 MISSION CLEAR!';
+                    exp.textContent = `正解です！ 2進数の重み ${currentPuzzleData.target} を正確にビット変換できました。理解度バッチリです！`;
+                    document.getElementById('btn-puzzle-submit').disabled = true;
+
+                    setTimeout(() => {
+                        completeSector();
+                    }, 2500);
+                } else {
+                    playSound('wrong');
+                    fb.className = 'feedback-box incorrect';
+                    fbTitle.textContent = '⚠️ ミスマッチ / ERROR';
+                    exp.textContent = `合計が ${currentPuzzleData.current} です。目標の ${currentPuzzleData.target} になるようビットスイッチを調整してください。`;
+                }
+            } else if (currentPuzzleData.type === 'match') {
+                const totalPairs = currentPuzzleData.pairs.length;
+                const connectedCount = Object.keys(currentPuzzleData.connections).length;
+
+                if (connectedCount === totalPairs) {
+                    playSound('correct');
+                    fb.className = 'feedback-box correct';
+                    fbTitle.textContent = '🎉 MATCHING COMPLETE!';
+                    exp.textContent = 'すべてのプロトコルとポート番号の紐付けに成功しました！試験のネットワーク基礎はこれで盤石です。';
+                    document.getElementById('btn-puzzle-submit').disabled = true;
+
+                    setTimeout(() => {
+                        completeSector();
+                    }, 2500);
+                } else {
+                    playSound('wrong');
+                    fb.className = 'feedback-box incorrect';
+                    fbTitle.textContent = '⚠️ 未完了';
+                    exp.textContent = `まだすべてのペアが揃っていません (${connectedCount} / ${totalPairs})。`;
+                }
+            }
+        }
+
+        function completeSector() {
+            playSound('clear');
+            const sec = gameState.currentSector;
+            gameState.sectorProgress[sec.id].done = true;
+            gameState.sectorProgress[sec.id].score = 500;
+            gameState.score += 500;
+            gameState.level = Math.min(10, gameState.level + 1);
+            saveGame();
+
+            document.getElementById('result-sector-title').textContent = `${sec.num} CLEAR`;
+            document.getElementById('result-score-add').textContent = `+500 PTS`;
+            document.getElementById('result-summary').textContent = `${sec.title} の全ステップを突破！エンジニアスキル向上！`;
+
+            changeScreen('screen-result');
+        }
+
+        // --- 科目A・科目B バトルシステム ---
+        function startBattle(questions, enemyName) {
+            gameState.currentQuestList = [...questions];
+            gameState.currentQuestIndex = 0;
+            gameState.enemyHp = 100;
+            updateEnemyHp();
+
+            document.getElementById('enemy-name').textContent = enemyName;
+            document.getElementById('battle-sector-name').textContent = gameState.currentSector ? gameState.currentSector.num : '弱点特訓モード';
+
+            showQuestion();
+            changeScreen('screen-battle');
+        }
+
+        function startWeaknessReview() {
+            if (gameState.weaknessLog.length === 0) return;
+            gameState.isWeaknessMode = true;
+            gameState.currentSector = null;
+            startBattle(gameState.weaknessLog, 'WEAKNESS_CLEANER');
+        }
+
+        function updateEnemyHp() {
+            document.getElementById('enemy-hp').style.width = `${gameState.enemyHp}%`;
+        }
+
+        function showQuestion() {
+            gameState.isAnswering = true;
+            document.getElementById('battle-feedback').style.display = 'none';
+
+            const q = gameState.currentQuestList[gameState.currentQuestIndex];
+
+            // 擬似言語の有無
+            const traceBox = document.getElementById('trace-box');
+            if (q.code) {
+                traceBox.style.display = 'grid';
+                const container = document.getElementById('code-lines-container');
+                container.innerHTML = '';
+                q.code.forEach((line, idx) => {
+                    const div = document.createElement('div');
+                    div.className = 'code-line' + (idx === 0 ? ' active' : '');
+                    div.textContent = `${idx + 1}: ${line}`;
+                    container.appendChild(div);
+                });
+
+                const varsBox = document.getElementById('watch-vars');
+                varsBox.innerHTML = '';
+                for (let k in q.vars) {
+                    varsBox.innerHTML += `<div>${k} = <span style="color:var(--neon-green);">${q.vars[k]}</span></div>`;
+                }
+            } else {
+                traceBox.style.display = 'none';
+            }
+
+            document.getElementById('quest-text').textContent = q.q;
+
+            const choicesBox = document.getElementById('choices-container');
+            choicesBox.innerHTML = '';
+
+            q.c.forEach((choice, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.innerHTML = `<span class="choice-num">${idx + 1}</span> <span>${choice}</span>`;
+                btn.onclick = () => selectChoice(idx);
+                choicesBox.appendChild(btn);
+            });
+
+            // スキル状態更新
+            updateSkillButtons();
+
+            // タイマー開始
+            gameState.timer = gameState.timerMax;
+            startTimer();
+        }
+
+        function updateSkillButtons() {
+            const s50 = document.getElementById('skill-50');
+            const sTime = document.getElementById('skill-time');
+            const sSkip = document.getElementById('skill-skip');
+
+            s50.className = gameState.skills['50'] > 0 ? 'skill-btn ready' : 'skill-btn';
+            s50.textContent = `デバッグ 50/50 [${gameState.skills['50']}]`;
+
+            sTime.className = gameState.skills['time'] > 0 ? 'skill-btn ready' : 'skill-btn';
+            sTime.textContent = `オーバークロック [${gameState.skills['time']}]`;
+
+            sSkip.className = gameState.skills['skip'] > 0 ? 'skill-btn ready' : 'skill-btn';
+            sSkip.textContent = `パッチ修復 [${gameState.skills['skip']}]`;
+        }
+
+        function startTimer() {
+            clearInterval(gameState.timerInterval);
+            const fill = document.getElementById('timer-bar-fill');
+            fill.style.width = '100%';
+
+            gameState.timerInterval = setInterval(() => {
+                if (!gameState.isAnswering) return;
+                gameState.timer -= 0.1;
+                const pct = Math.max(0, (gameState.timer / gameState.timerMax) * 100);
+                fill.style.width = `${pct}%`;
+
+                if (gameState.timer <= 0) {
+                    clearInterval(gameState.timerInterval);
+                    selectChoice(-1); // タイムアップ
+                }
+            }, 100);
+        }
+
+        function selectChoice(idx) {
+            if (!gameState.isAnswering) return;
+            gameState.isAnswering = false;
+            clearInterval(gameState.timerInterval);
+
+            const q = gameState.currentQuestList[gameState.currentQuestIndex];
+            const isCorrect = idx === q.a;
+
+            const fb = document.getElementById('battle-feedback');
+            const fbTitle = document.getElementById('feedback-title');
+            const fbExp = document.getElementById('feedback-explanation');
+
+            fb.style.display = 'block';
+
+            // ボタン無効化
+            document.querySelectorAll('.choice-btn').forEach((btn, bIdx) => {
+                btn.disabled = true;
+                if (bIdx === q.a) {
+                    btn.style.borderColor = 'var(--neon-green)';
+                    btn.style.background = 'rgba(57, 255, 20, 0.15)';
+                } else if (bIdx === idx) {
+                    btn.style.borderColor = 'var(--neon-pink)';
+                    btn.style.background = 'rgba(255, 0, 127, 0.15)';
+                }
+            });
+
+            if (isCorrect) {
+                playSound('correct');
+                fb.className = 'feedback-box correct';
+                fbTitle.textContent = '💥 ATTACK SUCCESS! / 正解';
+                fbExp.innerHTML = `<strong>正解: ${q.c[q.a]}</strong><br>${q.exp}`;
+
+                // 敵ダメージ
+                const dmg = Math.round(100 / gameState.currentQuestList.length);
+                gameState.enemyHp = Math.max(0, gameState.enemyHp - dmg);
+                updateEnemyHp();
+
+                gameState.score += 100;
+
+                // 弱点ログから削除（もしあれば）
+                if (gameState.isWeaknessMode) {
+                    gameState.weaknessLog = gameState.weaknessLog.filter(item => item.q !== q.q);
+                }
+            } else {
+                playSound('wrong');
+                fb.className = 'feedback-box incorrect';
+                fbTitle.textContent = idx === -1 ? '⚠️ TIME UP! / タイムオーバー' : '⚠️ ATTACK ERROR / 不正解';
+                fbExp.innerHTML = `<strong>正解: ${q.c[q.a]}</strong><br>${q.exp}`;
+
+                // 弱点ログに保存
+                if (!gameState.weaknessLog.some(item => item.q === q.q)) {
+                    gameState.weaknessLog.push(q);
+                }
+            }
+
+            document.getElementById('btn-next-quest').focus();
+        }
+
+        function nextQuestion() {
+            gameState.currentQuestIndex++;
+            if (gameState.currentQuestIndex < gameState.currentQuestList.length && gameState.enemyHp > 0) {
+                showQuestion();
+            } else {
+                // セクターまたは特訓完了
+                finishBattle();
+            }
+        }
+
+        function useSkill(type) {
+            if (!gameState.isAnswering) return;
+            if (gameState.skills[type] <= 0) return;
+
+            playSound('skill');
+            gameState.skills[type]--;
+            updateSkillButtons();
+
+            if (type === '50') {
+                // 2つの誤答を非活性化
+                const q = gameState.currentQuestList[gameState.currentQuestIndex];
+                let disabledCount = 0;
+                const btns = document.querySelectorAll('.choice-btn');
+                btns.forEach((btn, idx) => {
+                    if (idx !== q.a && disabledCount < 2) {
+                        btn.disabled = true;
+                        btn.style.opacity = '0.3';
+                        disabledCount++;
+                    }
+                });
+            } else if (type === 'time') {
+                // タイマーを最大にリセット
+                gameState.timer = gameState.timerMax;
+            } else if (type === 'skip') {
+                // 自動正解
+                selectChoice(gameState.currentQuestList[gameState.currentQuestIndex].a);
+            }
+        }
+
+        function finishBattle() {
+            playSound('clear');
+            if (gameState.isWeaknessMode) {
+                saveGame();
+                alert('弱点特訓を終了しました！弱点が解消されたかマップで確認しましょう。');
+                changeScreen('screen-map');
+                return;
+            }
+
+            const sec = gameState.currentSector;
+            gameState.sectorProgress[sec.id].done = true;
+            gameState.sectorProgress[sec.id].score = 1000;
+            gameState.score += 1000;
+            gameState.level = Math.min(10, gameState.level + 1);
+
+            // スキル補充
+            gameState.skills['50'] = Math.min(3, gameState.skills['50'] + 1);
+            gameState.skills['time'] = Math.min(3, gameState.skills['time'] + 1);
+            gameState.skills['skip'] = Math.min(3, gameState.skills['skip'] + 1);
+
+            saveGame();
+
+            document.getElementById('result-sector-title').textContent = `${sec.num} COMPLETE`;
+            document.getElementById('result-score-add').textContent = `+1000 PTS`;
+            document.getElementById('result-summary').textContent = `${sec.title} の全ミッションを制覇！合格予測が大幅アップしました！`;
+
+            changeScreen('screen-result');
+        }
+
+        // キーボード入力（1〜4で回答、Enterで次へ）
+        window.addEventListener('keydown', (e) => {
+            if (document.getElementById('screen-battle').classList.contains('active')) {
+                if (gameState.isAnswering) {
+                    if (e.key >= '1' && e.key <= '4') {
+                        selectChoice(parseInt(e.key) - 1);
+                    }
+                } else {
+                    if (e.key === 'Enter') {
+                        nextQuestion();
+                    }
+                }
+            }
+        });
+
+        // 起動時処理
+        window.onload = () => {
+            loadSave();
+        };
+    </script>
+</body>
+</html>
